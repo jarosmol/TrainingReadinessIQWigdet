@@ -11,6 +11,7 @@ import Toybox.Math;
 //   Body Battery 20 % - ranne maximum, IBA ak chyba HRV (napr. Vivoactive 4S)
 // Ak niektora zlozka chyba (napr. Vivoactive 4S nema HRV), vahy sa prepocitaju
 // medzi dostupne zlozky.
+(:background)
 module ReadinessCalc {
 
     const W_FORM = 0.35;

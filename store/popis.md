@@ -36,7 +36,8 @@ stays visible next to it (e.g. 66 /87), and the factors screen shows morning fre
 
 Screens: score overview → individual factors → last 7 days → last 30 days (average, min, max).
 History shows each day's morning score. Glance support on watches with a glance list
-(Forerunner, Venu 3, fenix and others). Switch screens with START / tap, or UP / DOWN on button watches.
+(Forerunner, Venu 3, fenix and others); the glance updates in the background after you wake up
+and after an activity. Switch screens with START / tap, or UP / DOWN on button watches.
 
 Setup: in intervals.icu go to Settings → Developer Settings and generate an API key.
 In the Garmin Connect app open this widget's settings and paste the API key.
@@ -58,7 +59,8 @@ Po treningu skore klesne (rastie unava); ranne skore pred dnesnym treningom osta
 vedla neho (napr. 66 /87) a na obrazovke zloziek je ranna sviezost.
 
 Obrazovky: prehlad → zlozky → historia 7 dni → historia 30 dni (priemer, min, max).
-Historia ukazuje ranne skore kazdeho dna. Podpora glance na hodinkach so zoznamom glances.
+Historia ukazuje ranne skore kazdeho dna. Podpora glance na hodinkach so zoznamom glances; glance sa aktualizuje na pozadi po zobudeni
+a po aktivite.
 Prepinanie: START / klepnutie, na hodinkach s tlacidlami aj UP / DOWN.
 
 Nastavenie: na intervals.icu v Settings → Developer Settings vygenerujte API kluc a vlozte

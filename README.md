@@ -77,7 +77,15 @@ check *Settings → Connections → Garmin* in intervals.icu.
   **85 = your average**, higher = better than usual (lower resting HR / higher HRV), lower = worse.
   The factors screen shows today's value.
 - **Glance:** on watches with a glance list (e.g. Forerunner 255, Venu 3) the widget shows the last downloaded
-  score, morning score and band in the list. The glance does not download data itself – open the widget to refresh.
+  score, morning score and band in the list. The glance itself does not download anything; it shows the score
+  saved by the widget or by the **background update** (below).
+- **Background update (1.0.11):** so the glance is fresh even if you do not open the widget, the watch downloads the
+  latest days in the background – about **45 minutes after you wake up** (sleep, HRV and resting HR first have to travel
+  watch → Garmin Connect → intervals.icu), **one retry after 90 minutes** if the download failed or today's sleep is
+  still missing, and **20 minutes after you finish an activity** (so the freshness drop shows up). It is a few
+  requests a day. It needs the phone connected; opening the widget still refreshes as before. Watches with Connect IQ
+  older than 3.2 (e.g. vivoactive 4S, which has no glance anyway) do not use it. On watches without HRV the
+  background update uses the Body Battery peak stored the last time the widget was opened.
 - **History (7 and 30 days)** shows each day's **morning** score, back-calculated from intervals.icu data, so it is
   available immediately and not affected by the time of day you trained. On watches without HRV, past days use the
   morning Body Battery peak that the widget stored that day (the watch itself keeps only a few days of Body Battery

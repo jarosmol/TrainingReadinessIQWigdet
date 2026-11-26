@@ -223,11 +223,7 @@ class DataFetcher {
         // Novy den zacina az novym spankom: po polnoci (do 12:00), kym intervals.icu nema
         // dnesny spanok, ale vcerajsi ma, sa ako "dnes" berie este vcerajsok. Inak by sa skore
         // po polnoci zmenilo, hoci clovek este nespal.
-        var shift = 0;
-        var secs = Time.now().value() - Time.today().value();
-        if (secs < 12 * 3600 && !hasSleep(dateStr(0)) && hasSleep(dateStr(1))) {
-            shift = 1;
-        }
+        var shift = ReadinessDays.shiftFor(_days);
         var keys = [] as Array<String>;
         for (var k = 0; k < CHUNKS * CHUNK_DAYS - shift; k++) {
             keys.add(dateStr(k + shift) as String);
@@ -243,6 +239,8 @@ class DataFetcher {
         }
         result.put("hist", hist);
         result.put("histDays", labels);
+        result.put("d0", keys[0]);               // "dnes" (po posune), podla neho pozadie posuva historiu
+        ReadinessDays.saveRecent(_days);         // posledne dni pre prepocet na pozadi
         _days = null;
         finish(:ok, result);
     }

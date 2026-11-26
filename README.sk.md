@@ -62,7 +62,15 @@ HRV a tep sa zapocitaju od **7. nameraneho dna** (dnes + 6 predoslych dni za pos
   **85 = vas priemer**, viac = lepsie ako zvycajne (nizsi tep / vyssia HRV), menej = horsie.
   Obrazovka so zlozkami ukazuje dnesnu hodnotu.
 - **Glance:** na hodinkach so zoznamom glances (napr. Forerunner 255, Venu 3) widget ukazuje v zozname posledne
-  stiahnute skore, ranne skore a pasmo. Glance sam data nestahuje – na obnovenie otvorte widget.
+  skore, ranne skore a pasmo. Glance sam nic nestahuje; ukazuje skore ulozene widgetom alebo
+  **aktualizaciou na pozadi** (nizsie).
+- **Aktualizacia na pozadi (1.0.11):** aby bol glance cerstvy aj bez otvorenia widgetu, hodinky stiahnu najnovsie dni
+  na pozadi – asi **45 minut po zobudeni** (spanok, HRV a pokojovy tep musia najprv prejst hodinky → Garmin Connect →
+  intervals.icu), **jeden opakovany pokus po 90 minutach**, ak stiahnutie zlyhalo alebo dnesny spanok este chyba,
+  a **20 minut po dokonceni aktivity** (aby sa prejavil pokles sviezosti). Su to len niekolko poziadaviek denne.
+  Potrebuje pripojeny telefon; otvorenie widgetu obnovuje data ako doteraz. Hodinky s Connect IQ starsim ako 3.2
+  (napr. vivoactive 4S, ktora glance nema) ju nepouzivaju. Na hodinkach bez HRV pozadie pouzije ranne maximum Body
+  Battery ulozene pri poslednom otvoreni widgetu.
 - **Historia (7 aj 30 dni)** ukazuje **ranne** skore kazdeho dna, spatne dopocitane z dat intervals.icu, takze je
   hned k dispozicii a nezavisi od toho, kedy ste v ten den trenovali. Na hodinkach bez HRV sa pri minulych
   dnoch pouzije ranne maximum Body Battery, ktore si widget v ten den ulozil (hodinky samy drzia historiu Body

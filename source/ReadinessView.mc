@@ -108,13 +108,26 @@ class ReadinessView extends WatchUi.View {
         var age = Time.now().value() - _fetchedAt;
         // cache zo starsej verzie widgetu (bez historie) sa obnovi hned
         var h = part("hist") as Array or Null;
-        var complete = h != null && h.size() >= 30;
+        // chyba aj "d0" (od 1.0.11 ho potrebuje pozadie) -> obnovi sa hned
+        var complete = h != null && h.size() >= 30 && part("d0") != null;
         // do 12:00 sa obnovuje castejsie, aby sa predbezny ranny pokojovy tep rychlo nahradil
         var stale = (Time.now().value() - Time.today().value() < 12 * 3600) ? STALE_SECS_AM : STALE_SECS;
         if (!force && _result != null && complete && age < stale) { return; }
         _status = :loading;
         WatchUi.requestUpdate();
         _fetcher.start(method(:onData));
+    }
+
+    // Pozadie (BackgroundSync.mc) ulozilo nove skore do cache - nacita sa do otvoreneho widgetu.
+    function reloadFromCache() {
+        if (_fetcher.isBusy()) { return; }
+        var cached = Application.Storage.getValue(CACHE_KEY);
+        if (cached instanceof Lang.Dictionary && cached["t"] != null) {
+            _result = cached["res"];
+            _fetchedAt = cached["t"];
+            _status = :idle;
+        }
+        WatchUi.requestUpdate();
     }
 
     function onData(status, payload) {
