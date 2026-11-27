@@ -62,7 +62,7 @@ HRV a tep sa zapocitaju od **7. nameraneho dna** (dnes + 6 predoslych dni za pos
   **85 = vas priemer**, viac = lepsie ako zvycajne (nizsi tep / vyssia HRV), menej = horsie.
   Obrazovka so zlozkami ukazuje dnesnu hodnotu.
 - **Glance:** na hodinkach so zoznamom glances (napr. Forerunner 255, Venu 3) widget ukazuje v zozname posledne
-  skore, ranne skore a pasmo. Glance sam nic nestahuje; ukazuje skore ulozene widgetom alebo
+  skore, ranne skore a pasmo, s ciarou ako prstenec na prvej obrazovke (farba pasma; po treningu svetlosivy usek po ranne skore). Glance sam nic nestahuje; ukazuje skore ulozene widgetom alebo
   **aktualizaciou na pozadi** (nizsie).
 - **Aktualizacia na pozadi (1.0.11):** aby bol glance cerstvy aj bez otvorenia widgetu, hodinky stiahnu najnovsie dni
   na pozadi – asi **45 minut po zobudeni** (spanok, HRV a pokojovy tep musia najprv prejst hodinky → Garmin Connect →

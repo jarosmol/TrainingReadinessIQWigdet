@@ -53,8 +53,9 @@ click paths, keep explanations practical.
   on hi-res AMOLED (w ≥ 360) via `smallFont()` with (:vector)/(:novector) annotations
   (VA4/VA4S exclude `vector` in monkey.jungle and beta.jungle).
 - `ReadinessDelegate.mc` – START/tap next page, UP/DOWN (onNextPage/onPreviousPage), menu = refresh.
-- `ReadinessGlance.mc` – (:glance), reads cached score only (no fetching): white title,
-  "75 /87 High". Strings used in glance need `scope="glance"`.
+- `ReadinessGlance.mc` – (:glance), reads cached score only (no fetching): white title, full-width bar
+  under it (grey track 0x333333, light-grey to morning score if higher by >2, band colour to score; fonts chosen
+  by glance height), then white score, pale "/87", band word in band colour: "75 /87 High". Strings used in glance need `scope="glance"`.
 - `DataFetcher.mc` – 9 × 7-day chunks (63 days) from
   `https://intervals.icu/api/v1/athlete/{id}/wellness?oldest&newest`, Basic auth `API_KEY:<key>`.
   Body Battery: `readBodyBatteryPeak()` = max since midnight (before 5:00 stored "bbPeak", else

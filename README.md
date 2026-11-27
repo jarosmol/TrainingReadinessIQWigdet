@@ -77,7 +77,7 @@ check *Settings → Connections → Garmin* in intervals.icu.
   **85 = your average**, higher = better than usual (lower resting HR / higher HRV), lower = worse.
   The factors screen shows today's value.
 - **Glance:** on watches with a glance list (e.g. Forerunner 255, Venu 3) the widget shows the last downloaded
-  score, morning score and band in the list. The glance itself does not download anything; it shows the score
+  score, morning score and band in the list, with a bar like the ring on the first screen (colour of the band; a light-grey part up to the morning score after training). The glance itself does not download anything; it shows the score
   saved by the widget or by the **background update** (below).
 - **Background update (1.0.11):** so the glance is fresh even if you do not open the widget, the watch downloads the
   latest days in the background – about **45 minutes after you wake up** (sleep, HRV and resting HR first have to travel
