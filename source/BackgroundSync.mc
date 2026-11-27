@@ -51,6 +51,7 @@ module ReadinessSchedule {
         try {
             Background.registerForTemporalEvent(at);
             Application.Storage.setValue("bgKind", kind);
+            System.println("bg: naplanene, druh " + kind + ", o " + (delay / 60) + " min");
         } catch (e) {
             // napr. prilis skoro po predchadzajucej udalosti - dalsia udalost to dobehne
         }
@@ -166,6 +167,7 @@ class ReadinessSyncJob {
         }
         result.put("d0", keys[0]);
         Application.Storage.setValue("cache", { "res" => result, "t" => Time.now().value() });
+        System.println("bg: cache prepisana, skore " + result["score"] + ", posun dna " + shift);
 
         // Dnesny spanok este nie je v intervals.icu (hodinky sa nestihli synchronizovat)?
         // Po zobudeni sa o to skusi este raz.
@@ -219,11 +221,13 @@ class ReadinessService extends System.ServiceDelegate {
     function onTemporalEvent() as Void {
         var k = Application.Storage.getValue("bgKind");
         if (k instanceof Lang.Number) { _kind = k; }
+        System.println("bg: start, druh " + _kind);
         _job = new ReadinessSyncJob(_kind, method(:onDone));
         _job.start();
     }
 
     function onDone(ok as Boolean, retry as Boolean) as Void {
+        System.println("bg: hotovo, ok=" + ok + ", opakovat=" + retry);
         if (retry) { ReadinessSchedule.arm(ReadinessSchedule.RETRY); }
         Background.exit({ "synced" => ok });
     }
