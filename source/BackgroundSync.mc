@@ -34,12 +34,21 @@ module ReadinessSchedule {
     // Vola sa pri otvoreni widgetu. Na starsich hodinkach (Connect IQ < 3.2) sa nerobi nic.
     function registerEvents() {
         var mv = System.getDeviceSettings().monkeyVersion;
-        if (mv[0] < 3 || (mv[0] == 3 && mv[1] < 2)) { return; }
+        if (mv[0] < 3 || (mv[0] == 3 && mv[1] < 2)) {
+            System.println("bg: udalosti sa neregistruju (Connect IQ " + mv[0] + "." + mv[1] + ")");
+            return;
+        }
         if (Background has :registerForWakeEvent) {
             Background.registerForWakeEvent();
+            System.println("bg: registrovana udalost zobudenia");
+        } else {
+            System.println("bg: zobudenie nie je podporovane");
         }
         if (Background has :registerForActivityCompletedEvent) {
             Background.registerForActivityCompletedEvent();
+            System.println("bg: registrovana udalost aktivity");
+        } else {
+            System.println("bg: aktivita nie je podporovana");
         }
     }
 
@@ -54,6 +63,7 @@ module ReadinessSchedule {
             System.println("bg: naplanene, druh " + kind + ", o " + (delay / 60) + " min");
         } catch (e) {
             // napr. prilis skoro po predchadzajucej udalosti - dalsia udalost to dobehne
+            System.println("bg: plan zlyhal: " + e.getErrorMessage());
         }
     }
 
@@ -235,12 +245,14 @@ class ReadinessService extends System.ServiceDelegate {
     // Spanok, HRV a pokojovy tep sa zapisu pri zobudeni, ale do intervals.icu pridu az po
     // synchronizacii hodiniek s Garmin Connect - preto sa stahuje s oneskorenim.
     function onWakeTime() as Void {
+        System.println("bg: prisla udalost zobudenia");
         ReadinessSchedule.arm(ReadinessSchedule.AFTER_WAKE);
         Background.exit(null);
     }
 
     // Po aktivite sa zmeni fitness/unava (CTL/ATL), ale intervals.icu ju dostane s oneskorenim.
     function onActivityCompleted(activity as Dictionary) as Void {
+        System.println("bg: prisla udalost aktivity");
         ReadinessSchedule.arm(ReadinessSchedule.AFTER_ACTIVITY);
         Background.exit(null);
     }
