@@ -44,7 +44,7 @@ click paths, keep explanations practical.
 - `BackgroundSync.mc` (1.0.11, all `(:background)`) – `ReadinessSchedule` (events: wake +45 min, activity +20 min
   (only watch-recorded activities, NOT Edge/Zwift), RETRY +30 min in the morning 5–11 h / weekend 12 h, max 8 per day,
   IDLE safety poll +3 h only 6–22 h; one temporal event at a time, jitter; log of last 8 events in Storage "bgLog",
-  shown on page 4 "DIAGNOSTICS" only when setting `diag` is on, default off), `ReadinessSyncJob` (1 request for last 3–7 days, merges
+  shown on pages 4-5 "DIAGNOSTICS 1/2" (status: version, CIQ, phone, battery, memory, next sync, cache age; 2/2: event log) only when setting `diag` is on, default off), `ReadinessSyncJob` (1 request for last 3–7 days, merges
   into Storage "recent", recomputes via ReadinessCalc.compute, shifts cached 30-day history, writes "cache"),
   `ReadinessService` (ServiceDelegate). `ReadinessDays.mc` – shared helpers (dateStr, parse, shiftFor, keysFor,
   saveRecent/loadRecent = last 30 days raw records for the background, bodyBatteryStored). Foreground

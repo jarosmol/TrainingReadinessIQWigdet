@@ -1,8 +1,11 @@
 import Toybox.Application;
+import Toybox.Background;
+import Toybox.System;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
 import Toybox.Time;
+import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
 // Texty su v resources/strings (anglictina, predvolena) a resources-slo/strings
@@ -101,7 +104,7 @@ class ReadinessView extends WatchUi.View {
             on = Application.Properties.getValue("diag") == true;
         } catch (e) {
         }
-        return on ? 5 : 4;
+        return on ? 6 : 4;
     }
 
     // Prehlad -> zlozky -> 7 dni -> 30 dni -> (diagnostika) -> prehlad
@@ -293,7 +296,9 @@ class ReadinessView extends WatchUi.View {
             return;
         }
 
-        if (_page == 4 && pageCount() == 5) {
+        if (_page == 4 && pageCount() == 6) {
+            drawDiagInfo(dc, w, h, cx, cy);
+        } else if (_page == 5 && pageCount() == 6) {
             drawDiag(dc, w, h, cx, cy);
         } else if (_page == 1) {
             drawDetail(dc, w, h, cx, cy);
@@ -616,11 +621,55 @@ class ReadinessView extends WatchUi.View {
 
     // Historia 30 dni: tenke stlpce (najnovsi vpravo), datumy kazdy 7. den,
     // pod tym priemer / minimum / maximum rannych skore.
+    // Cas "HH:MM" z Moment-u v miestnom case.
+    function clock(m) {
+        var i = Gregorian.info(m, Time.FORMAT_SHORT);
+        return (i.hour as Number).format("%02d") + ":" + (i.min as Number).format("%02d");
+    }
+
+    // Diagnostika, stav: verzia, hodinky, telefon, bateria, pamat, dalsie sťahovanie, vek cache.
+    function drawDiagInfo(dc, w, h, cx, cy) {
+        var vcC = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, cy - h * 0.34, _titleFont, tx("DiagPage") + " 1/2", vcC);
+
+        var ds = System.getDeviceSettings();
+        var st = System.getSystemStats();
+        var mv = ds.monkeyVersion;
+        var next = "--";
+        try {
+            var reg = Background.getTemporalEventRegisteredTime();
+            if (reg instanceof Time.Moment) { next = clock(reg); }
+        } catch (e) {
+        }
+        var cached = Application.Storage.getValue(CACHE_KEY);
+        var age = "--";
+        if (cached instanceof Lang.Dictionary && cached["t"] != null) {
+            age = ((Time.now().value() - (cached["t"] as Number)) / 60).format("%d") + " min";
+        }
+        var d0 = part("d0");
+        var lines = [
+            "v" + tx("AppVersion") + "  CIQ " + mv[0] + "." + mv[1],
+            (ds.phoneConnected ? "phone: yes" : "phone: no") + "  bat " + st.battery.toNumber() + "%",
+            "free mem " + (st.freeMemory / 1024) + " kB",
+            "next sync " + next,
+            "cache age " + age,
+            "today = " + (d0 == null ? "--" : (d0 as String))
+        ];
+        var fh = dc.getFontHeight(Graphics.FONT_XTINY);
+        var y = cy - h * 0.34 + fh * 1.6;
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        for (var i = 0; i < lines.size(); i++) {
+            dc.drawText(cx, y, Graphics.FONT_XTINY, lines[i], vcC);
+            y += fh * 0.95;
+        }
+    }
+
     // Diagnostika aktualizacie na pozadi: posledne udalosti z Storage "bgLog" (najnovsia hore).
     function drawDiag(dc, w, h, cx, cy) {
         var vcC = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, cy - h * 0.34, _titleFont, tx("DiagPage"), vcC);
+        dc.drawText(cx, cy - h * 0.34, _titleFont, tx("DiagPage") + " 2/2", vcC);
         var log = Application.Storage.getValue("bgLog");
         if (!(log instanceof Lang.Array) || (log as Array).size() == 0) {
             dc.drawText(cx, cy, Graphics.FONT_XTINY, tx("DiagNone"), vcC);
