@@ -4,6 +4,9 @@
     <string id="AppNameBeta">Pripravenost BETA</string>
     <string id="AthleteIdTitle">intervals.icu ID atleta (0 = moj ucet)</string>
     <string id="ApiKeyTitle">intervals.icu API kluc</string>
+    <string id="DiagTitle">Zobrazit diagnosticku stranku (aktualizacia na pozadi)</string>
+    <string id="DiagPage">DIAGNOSTIKA</string>
+    <string id="DiagNone">zatial ziadne udalosti</string>
     <string id="Title" scope="glance">PRIPRAVENOST</string>
     <string id="LblPrime" scope="glance">Vynikajuca</string>
     <string id="LblHigh" scope="glance">Vysoka</string>

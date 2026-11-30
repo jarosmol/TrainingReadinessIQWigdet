@@ -6,4 +6,7 @@
     <setting propertyKey="@Properties.apiKey" title="@Strings.ApiKeyTitle">
         <settingConfig type="alphaNumeric" />
     </setting>
+    <setting propertyKey="@Properties.diag" title="@Strings.DiagTitle">
+        <settingConfig type="boolean" />
+    </setting>
 </settings>

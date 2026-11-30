@@ -66,8 +66,10 @@ HRV a tep sa zapocitaju od **7. nameraneho dna** (dnes + 6 predoslych dni za pos
   **aktualizaciou na pozadi** (nizsie).
 - **Aktualizacia na pozadi (1.0.11):** aby bol glance cerstvy aj bez otvorenia widgetu, hodinky stiahnu najnovsie dni
   na pozadi – asi **45 minut po zobudeni** (spanok, HRV a pokojovy tep musia najprv prejst hodinky → Garmin Connect →
-  intervals.icu), **jeden opakovany pokus po 90 minutach**, ak stiahnutie zlyhalo alebo dnesny spanok este chyba,
-  a **20 minut po dokonceni aktivity** (aby sa prejavil pokles sviezosti). Su to len niekolko poziadaviek denne.
+  intervals.icu), **opakovanie kazdych 30 minut** rano (do 11:00, cez vikend do 12:00), kym nepride dnesny spanok,
+  **20 minut po dokonceni aktivity zaznamenanej na hodinkach** (jazdy z Edge, Zwiftu alebo Stravy tuto udalost
+  nespustia) a **poistku kazde ~3 hodiny** v case 6:00 – 22:00 (v1.0.12). Je to zhruba 6 – 10 poziadaviek denne.
+  V nastaveniach v Garmin Connect sa da zapnut **diagnosticka stranka** (predvolene vypnuta) s poslednymi udalostami.
   Potrebuje pripojeny telefon; otvorenie widgetu obnovuje data ako doteraz. Hodinky s Connect IQ starsim ako 3.2
   (napr. vivoactive 4S, ktora glance nema) ju nepouzivaju. Na hodinkach bez HRV pozadie pouzije ranne maximum Body
   Battery ulozene pri poslednom otvoreni widgetu.

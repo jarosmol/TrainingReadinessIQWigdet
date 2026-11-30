@@ -81,9 +81,11 @@ check *Settings → Connections → Garmin* in intervals.icu.
   saved by the widget or by the **background update** (below).
 - **Background update (1.0.11):** so the glance is fresh even if you do not open the widget, the watch downloads the
   latest days in the background – about **45 minutes after you wake up** (sleep, HRV and resting HR first have to travel
-  watch → Garmin Connect → intervals.icu), **one retry after 90 minutes** if the download failed or today's sleep is
-  still missing, and **20 minutes after you finish an activity** (so the freshness drop shows up). It is a few
-  requests a day. It needs the phone connected; opening the widget still refreshes as before. Watches with Connect IQ
+  watch → Garmin Connect → intervals.icu), **a retry every 30 minutes** in the morning (until 11:00, 12:00 at weekends) until today's sleep
+  arrives, **20 minutes after an activity recorded on the watch** (rides from an Edge, Zwift or Strava do not trigger
+  this event) and **a safety poll about every 3 hours** between 6:00 and 22:00 (1.0.12). That is roughly 6–10
+  requests a day. A **diagnostics page** (off by default) can be switched on in the Garmin Connect settings; it shows
+  the latest background events. It needs the phone connected; opening the widget still refreshes as before. Watches with Connect IQ
   older than 3.2 (e.g. vivoactive 4S, which has no glance anyway) do not use it. On watches without HRV the
   background update uses the Body Battery peak stored the last time the widget was opened.
 - **History (7 and 30 days)** shows each day's **morning** score, back-calculated from intervals.icu data, so it is

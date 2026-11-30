@@ -4,6 +4,9 @@
     <string id="AppNameBeta">Readiness BETA</string>
     <string id="AthleteIdTitle">intervals.icu athlete ID (0 = my account)</string>
     <string id="ApiKeyTitle">intervals.icu API key</string>
+    <string id="DiagTitle">Show diagnostics page (background updates)</string>
+    <string id="DiagPage">DIAGNOSTICS</string>
+    <string id="DiagNone">no events yet</string>
     <string id="Title" scope="glance">READINESS</string>
     <string id="LblPrime" scope="glance">Prime</string>
     <string id="LblHigh" scope="glance">High</string>

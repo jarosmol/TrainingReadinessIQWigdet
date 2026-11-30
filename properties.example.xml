@@ -10,4 +10,5 @@
 <properties>
     <property id="athleteId" type="string">0</property>
     <property id="apiKey" type="string">SEM_VLOZTE_API_KLUC</property>
+    <property id="diag" type="boolean">false</property>
 </properties>

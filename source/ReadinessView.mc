@@ -78,7 +78,9 @@ class ReadinessView extends WatchUi.View {
             "Refresh" => WatchUi.loadResource(Rez.Strings.Refresh),
             "DayOfMonth" => WatchUi.loadResource(Rez.Strings.DayOfMonth),
             "Last30" => WatchUi.loadResource(Rez.Strings.Last30),
-            "Stats" => WatchUi.loadResource(Rez.Strings.Stats)
+            "Stats" => WatchUi.loadResource(Rez.Strings.Stats),
+            "DiagPage" => WatchUi.loadResource(Rez.Strings.DiagPage),
+            "DiagNone" => WatchUi.loadResource(Rez.Strings.DiagNone)
         };
         _fetcher = new DataFetcher();
         var cached = Application.Storage.getValue(CACHE_KEY);
@@ -92,14 +94,25 @@ class ReadinessView extends WatchUi.View {
         refresh(false);
     }
 
-    // Prehlad -> zlozky -> 7 dni -> 30 dni -> prehlad
+    // Diagnosticka stranka (5.) sa zobrazi len ak je zapnuta v nastaveniach (predvolene vypnuta).
+    function pageCount() {
+        var on = false;
+        try {
+            on = Application.Properties.getValue("diag") == true;
+        } catch (e) {
+        }
+        return on ? 5 : 4;
+    }
+
+    // Prehlad -> zlozky -> 7 dni -> 30 dni -> (diagnostika) -> prehlad
     function nextPage() {
-        _page = (_page + 1) % 4;
+        _page = (_page + 1) % pageCount();
         WatchUi.requestUpdate();
     }
 
     function prevPage() {
-        _page = (_page + 3) % 4;
+        var n = pageCount();
+        _page = (_page + n - 1) % n;
         WatchUi.requestUpdate();
     }
 
@@ -280,7 +293,9 @@ class ReadinessView extends WatchUi.View {
             return;
         }
 
-        if (_page == 1) {
+        if (_page == 4 && pageCount() == 5) {
+            drawDiag(dc, w, h, cx, cy);
+        } else if (_page == 1) {
             drawDetail(dc, w, h, cx, cy);
         } else if (_page == 2) {
             drawHistory(dc, w, h, cx, cy);
@@ -601,6 +616,25 @@ class ReadinessView extends WatchUi.View {
 
     // Historia 30 dni: tenke stlpce (najnovsi vpravo), datumy kazdy 7. den,
     // pod tym priemer / minimum / maximum rannych skore.
+    // Diagnostika aktualizacie na pozadi: posledne udalosti z Storage "bgLog" (najnovsia hore).
+    function drawDiag(dc, w, h, cx, cy) {
+        var vcC = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, cy - h * 0.34, _titleFont, tx("DiagPage"), vcC);
+        var log = Application.Storage.getValue("bgLog");
+        if (!(log instanceof Lang.Array) || (log as Array).size() == 0) {
+            dc.drawText(cx, cy, Graphics.FONT_XTINY, tx("DiagNone"), vcC);
+            return;
+        }
+        var fh = dc.getFontHeight(Graphics.FONT_XTINY);
+        var y = cy - h * 0.34 + fh * 1.6;
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        for (var i = 0; i < (log as Array).size(); i++) {
+            dc.drawText(cx, y, Graphics.FONT_XTINY, (log as Array)[i] as String, vcC);
+            y += fh * 0.95;
+        }
+    }
+
     function drawMonth(dc, w, h, cx, cy) {
         var vcC = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         var hist = part("hist");
