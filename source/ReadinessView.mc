@@ -678,7 +678,7 @@ class ReadinessView extends WatchUi.View {
         var fh = dc.getFontHeight(Graphics.FONT_XTINY);
         var y = cy - h * 0.34 + fh * 1.6;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        for (var i = 0; i < (log as Array).size(); i++) {
+        for (var i = 0; i < (log as Array).size() && i < 7; i++) {   // 8. riadok by bol orezany okrajom displeja
             dc.drawText(cx, y, Graphics.FONT_XTINY, (log as Array)[i] as String, vcC);
             y += fh * 0.95;
         }

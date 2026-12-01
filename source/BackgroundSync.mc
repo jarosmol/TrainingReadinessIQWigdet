@@ -313,7 +313,7 @@ class ReadinessService extends System.ServiceDelegate {
 
     function onDone(ok as Boolean, retry as Boolean) as Void {
         System.println("bg: hotovo, ok=" + ok + ", opakovat=" + retry);
-        ReadinessSchedule.note(ok ? (retry ? "sync ok, spanok chyba" : "sync ok") : "sync zlyhal");
+        ReadinessSchedule.note(ok ? (retry ? "sync ok, bez spanku" : "sync ok") : "sync zlyhal");
         // rano rychle opakovanie, inak poistka o ~3 h
         if (retry && ReadinessSchedule.retryAllowed()) {
             ReadinessSchedule.arm(ReadinessSchedule.RETRY);
