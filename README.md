@@ -181,6 +181,6 @@ source/DataFetcher.mc           downloads 63 days of intervals.icu wellness data
 source/ReadinessCalc.mc         score calculation (weights and thresholds at the top)
 ```
 
-- **Recovery mode (1.0.13):** two settings in Garmin Connect (from date, optional until date, YYYY-MM-DD) that leave freshness out of the score for those days, including the 7/30-day history. The title changes to RECOVERY and those days are underlined in the charts. Use it after surgery,
+- **Recovery mode (1.1.0):** two settings in Garmin Connect (from date, optional until date, YYYY-MM-DD) that leave freshness out of the score for those days, including the 7/30-day history. The title changes to RECOVERY and those days are underlined in the charts. Use it after surgery,
   illness or an injury: with no training the freshness figure keeps climbing to its maximum and would otherwise
   push the score up. The score is then made of HRV, resting HR and sleep only. Switch it off when you resume training.
