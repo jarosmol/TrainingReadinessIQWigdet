@@ -32,6 +32,7 @@ class ReadinessView extends WatchUi.View {
         View.initialize();
         _t = {
             "Title" => WatchUi.loadResource(Rez.Strings.Title),
+            "TitleRec" => WatchUi.loadResource(Rez.Strings.TitleRec),
             "AppVersion" => WatchUi.loadResource(Rez.Strings.AppVersion),
             "LblPrime" => WatchUi.loadResource(Rez.Strings.LblPrime),
             "LblHigh" => WatchUi.loadResource(Rez.Strings.LblHigh),
@@ -364,7 +365,7 @@ class ReadinessView extends WatchUi.View {
         var vc = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, cy - inner * 0.66, _titleFont, tx("Title"), vc);
+        dc.drawText(cx, cy - inner * 0.66, _titleFont, tx(part("rec") == true ? "TitleRec" : "Title"), vc);
         // cislo verzie drobne nad nadpisom
         dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, cy - inner * 0.66 - dc.getFontHeight(_titleFont) * 0.85, _small,
@@ -488,7 +489,7 @@ class ReadinessView extends WatchUi.View {
                 rhr[1] == null ? null : baseDays(rhr), tx("RhrLong")]
         ] as Array<Array>;
         // rezim rekonvalescencie: sviezost sa nepocita, riadok je bledy
-        if (ReadinessCalc.recovery()) { (rows[0] as Array).add(null); }
+        if (part("rec") == true) { (rows[0] as Array).add(null); }
 
         // Body Battery: ak sa pouzilo v skore (HRV chyba alebo este zbiera priemer) alebo HRV
         // hodinky nemeraju. Ak HRV namerana je (nove hodinky, priemer sa este zbiera - "3d"),

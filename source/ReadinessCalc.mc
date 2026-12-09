@@ -170,18 +170,29 @@ module ReadinessCalc {
         return [sc, (ctl - atl) / ctl * 100.0];
     }
 
-    // Rezim rekonvalescencie (nastavenie "recovery"): sviezost sa do skore nepocita, takze po
-    // operacii / chorobe / zraneni (ziadny trening = sviezost stale na maxime) neprifarbuje skore.
-    function recovery() {
+    // Rezim rekonvalescencie (nastavenia "recoveryFrom" a "recoveryTo", format RRRR-MM-DD):
+    // pre dni v tomto obdobi sa sviezost do skore nepocita (po operacii / chorobe / zraneni
+    // bez treningu sviezost stale stupa na maximum a skore by neprimerane zvysovala).
+    // Prazdne "od" = rezim vypnuty, prazdne "do" = trva dalej. Plati aj pre historiu.
+    function prop(key) {
         try {
-            return Application.Properties.getValue("recovery") == true;
+            var v = Application.Properties.getValue(key);
+            if (v instanceof Lang.String) { return v; }
         } catch (e) {
-            return false;
         }
+        return "";
     }
 
-    function wForm() {
-        return recovery() ? 0.0 : W_FORM;
+    function recoveryRange() {
+        return [prop("recoveryFrom"), prop("recoveryTo")];
+    }
+
+    function inRecovery(dateKey, range) {
+        var from = range[0] as String;
+        var to = range[1] as String;
+        if (from.length() != 10 || (dateKey as String).compareTo(from) < 0) { return false; }
+        if (to.length() == 10 && (dateKey as String).compareTo(to) > 0) { return false; }
+        return true;
     }
 
     // Vazeny priemer dostupnych zloziek. parts: [[skore alebo null, vaha], ...],
@@ -218,7 +229,8 @@ module ReadinessCalc {
     function compute(days, keys, bbPeak) {
         var today = keys[0];
         var yest = keys[1];
-        var wf = wForm();
+        var rec = inRecovery(today, recoveryRange());
+        var wf = rec ? 0.0 : W_FORM;
 
         // Forma
         var fDay = pickDay(days, today, yest, 4);
@@ -276,6 +288,7 @@ module ReadinessCalc {
 
         return {
             "score" => c[0],
+            "rec" => rec,
             "n" => c[1],
             "morning" => [m[0], mf[1], mf[0]],   // ranne skore, ranna sviezost %, jej skore
             "form" => [fScore, fPct],
@@ -294,7 +307,7 @@ module ReadinessCalc {
     // vypocet na hodinkach trval prilis dlho (Watchdog Tripped Error).
     function history(days, keys, n, bbPeaks) {
         var total = keys.size();
-        var wf = wForm();
+        var rng = recoveryRange();
         var hv = new [total];
         var rv = new [total];
         for (var k = 0; k < total; k++) {
@@ -321,6 +334,7 @@ module ReadinessCalc {
                 }
             }
             var d = keys[i];
+            var wf = inRecovery(d, rng) ? 0.0 : W_FORM;
             var mf = morningForm(days, keys, i);
             var hScore = windowScore(hv[i], hw, true);
             var rScore = windowScore(rv[i], rw, false);

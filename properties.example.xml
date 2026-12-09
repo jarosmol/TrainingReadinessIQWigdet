@@ -11,5 +11,6 @@
     <property id="athleteId" type="string">0</property>
     <property id="apiKey" type="string">SEM_VLOZTE_API_KLUC</property>
     <property id="diag" type="boolean">false</property>
-    <property id="recovery" type="boolean">false</property>
+    <property id="recoveryFrom" type="string"></property>
+    <property id="recoveryTo" type="string"></property>
 </properties>

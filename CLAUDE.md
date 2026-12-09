@@ -67,7 +67,7 @@ click paths, keep explanations practical.
 - `scripts/find-duplicates.ps1` – read-only finder of duplicate activities in intervals.icu.
 
 ## Score model
-- **Recovery mode** (1.0.13, setting `recovery`, default off): freshness weight 0 (`ReadinessCalc.wForm()`), the other factors renormalise; freshness row pale on the factors page. Reason: after surgery/illness with no training, Form % climbs and the table is capped at 95, which would inflate the score.
+- **Recovery mode** (1.0.13, settings `recoveryFrom` / `recoveryTo` as YYYY-MM-DD strings, empty from = off, empty to = ongoing): for days in the range freshness weight is 0 (also in the 7/30-day history), the other factors renormalise; result["rec"] flag → freshness row pale, titles READINESS → RECOVERY / OBNOVA (overview + glance). Reason: after surgery/illness with no training, Form % climbs and the table is capped at 95, which would inflate the score.
 - Weights: Freshness 0.35, HRV 0.30, Sleep 0.20, Resting HR 0.15, Body Battery 0.20 **only when
   HRV score is null** (never together – BB is derived from HRV; deliberately kept that way).
   Missing factors → weights renormalised; needs ≥2 factors or freshness alone.

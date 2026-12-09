@@ -35,10 +35,12 @@ class ReadinessGlance extends WatchUi.GlanceView {
     function onUpdate(dc) {
         var score = null;
         var morning = null;
+        var rec = false;
         var cached = Application.Storage.getValue("cache");
         if (cached instanceof Lang.Dictionary) {
             var res = cached["res"];
             if (res instanceof Lang.Dictionary) {
+                rec = res["rec"] == true;
                 var sv = res["score"];
                 if (sv instanceof Lang.Float) {
                     score = (sv + 0.5).toNumber();
@@ -80,7 +82,7 @@ class ReadinessGlance extends WatchUi.GlanceView {
 
         // nadpis
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(0, titleY, tfont, WatchUi.loadResource(Rez.Strings.Title), vl);
+        dc.drawText(0, titleY, tfont, WatchUi.loadResource(rec ? Rez.Strings.TitleRec : Rez.Strings.Title), vl);
 
         // ciara ako prstenec na prvej obrazovke: tmava stopa na celu sirku,
         // svetlosivy usek po ranne skore (iba ak je vyssie ako aktualne), farebny usek po skore

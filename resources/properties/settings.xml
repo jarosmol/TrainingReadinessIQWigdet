@@ -9,7 +9,10 @@
     <setting propertyKey="@Properties.diag" title="@Strings.DiagTitle">
         <settingConfig type="boolean" />
     </setting>
-    <setting propertyKey="@Properties.recovery" title="@Strings.RecoveryTitle">
-        <settingConfig type="boolean" />
+    <setting propertyKey="@Properties.recoveryFrom" title="@Strings.RecoveryFromTitle">
+        <settingConfig type="alphaNumeric" />
+    </setting>
+    <setting propertyKey="@Properties.recoveryTo" title="@Strings.RecoveryToTitle">
+        <settingConfig type="alphaNumeric" />
     </setting>
 </settings>
