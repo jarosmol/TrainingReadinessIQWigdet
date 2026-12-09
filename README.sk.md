@@ -185,9 +185,21 @@ Subory `.iq` vzniknu v priecinku `export/` (je v `.gitignore`).
 Ak mate widget nahraty aj cez USB, najprv ho z hodiniek zmazte (GARMIN/APPS).
 
 ### Nova verzia
-1. Upravy vyskusajte v simulatore.
-2. `export.ps1 -Only beta` → nahrajte k **beta** aplikacii (Upload new version) → vyskusajte na hodinkach.
-3. `export.ps1 -Only public` → nahrajte k **verejnej** aplikacii s vyssim cislom verzie (napr. 1.0.1).
+1. `git pull` (najprv stiahnite najnovsi kod z GitHubu, inak exportujete stary).
+2. Upravy vyskusajte v simulatore.
+3. `export.ps1 -Only beta` → nahrajte k **beta** aplikacii (Upload new version) → vyskusajte na hodinkach.
+4. Export verejnej verzie s cislom verzie (skript prepise `resources/strings/version.xml`):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\export.ps1 -Only public -Version 1.1.0
+   ```
+5. Commit cisla verzie:
+   ```powershell
+   git add resources/strings/version.xml
+   git commit -m "Version 1.1.0"
+   git push
+   ```
+6. Nahrajte `export/Readiness.iq` k **verejnej** aplikacii (Upload new version) s tym istym cislom verzie
+   a vlozte text "What's new" (EN a SK).
 
 ---
 
