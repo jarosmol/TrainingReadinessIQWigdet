@@ -601,8 +601,9 @@ class ReadinessView extends WatchUi.View {
             var idx = n - 1 - k;              // vlavo najstarsi den
             if (recDays != null && idx < recDays.size() && recDays[idx] == true) {
                 anyRec = true;
-                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-                dc.fillRectangle(left + slot * k + slot * 0.1, baseY + 2, slot * 0.8, 3);
+                // podciarknutie presne siroke ako stlpec, bledsie nez biele (AMOLED 0x8C8C8C, MIP LT_GRAY)
+                dc.setColor((w >= 360) ? 0x8C8C8C : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+                dc.fillRectangle(left + slot * k + slot / 2 - barW / 2, baseY + 2, barW, 3);
             }
             var sc = r(hist[idx]);
             var x = left + slot * k + slot / 2;
@@ -728,8 +729,8 @@ class ReadinessView extends WatchUi.View {
             var sc = r(hist[i]);
             var x = left + slot * k + slot / 2;
             if (recDays != null && i < recDays.size() && recDays[i] == true) {
-                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-                dc.fillRectangle(x - slot / 2, baseY + 2, slot, 2);
+                dc.setColor((w >= 360) ? 0x8C8C8C : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+                dc.fillRectangle(x - barW / 2, baseY + 2, barW, 2);
             }
             if (sc != null) {
                 var bh = maxH * sc / 100.0;
