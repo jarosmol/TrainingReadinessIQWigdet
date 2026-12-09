@@ -235,3 +235,7 @@ source/ReadinessDelegate.mc     ovladanie (tlacidla / dotyk)
 source/DataFetcher.mc           stahovanie 63 dni dat z intervals.icu po 7-dnovych castiach
 source/ReadinessCalc.mc         vypocet skore (vahy a pasma sa daju upravit hore v subore)
 ```
+
+- **Rezim rekonvalescencie (1.0.13):** nastavenie v Garmin Connect, ktore vynecha sviezost zo skore. Pouzi ho po
+  operacii, chorobe alebo zraneni: bez treningu sviezost stale stupa na maximum a skore by inak zvysovala. Skore sa
+  potom sklada len z HRV, pokojoveho tepu a spanku. Po navrate k treningu ho vypni.

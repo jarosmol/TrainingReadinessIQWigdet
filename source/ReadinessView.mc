@@ -487,6 +487,8 @@ class ReadinessView extends WatchUi.View {
                 r(rhr[1]).format("%d"),
                 rhr[1] == null ? null : baseDays(rhr), tx("RhrLong")]
         ] as Array<Array>;
+        // rezim rekonvalescencie: sviezost sa nepocita, riadok je bledy
+        if (ReadinessCalc.recovery()) { (rows[0] as Array).add(null); }
 
         // Body Battery: ak sa pouzilo v skore (HRV chyba alebo este zbiera priemer) alebo HRV
         // hodinky nemeraju. Ak HRV namerana je (nove hodinky, priemer sa este zbiera - "3d"),

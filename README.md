@@ -180,3 +180,7 @@ source/ReadinessDelegate.mc     input (buttons / touch)
 source/DataFetcher.mc           downloads 63 days of intervals.icu wellness data in 7-day chunks, reads Body Battery
 source/ReadinessCalc.mc         score calculation (weights and thresholds at the top)
 ```
+
+- **Recovery mode (1.0.13):** a setting in Garmin Connect that leaves freshness out of the score. Use it after surgery,
+  illness or an injury: with no training the freshness figure keeps climbing to its maximum and would otherwise
+  push the score up. The score is then made of HRV, resting HR and sleep only. Switch it off when you resume training.

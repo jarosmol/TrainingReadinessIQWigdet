@@ -1,3 +1,4 @@
+import Toybox.Application;
 import Toybox.Lang;
 import Toybox.Math;
 
@@ -169,6 +170,20 @@ module ReadinessCalc {
         return [sc, (ctl - atl) / ctl * 100.0];
     }
 
+    // Rezim rekonvalescencie (nastavenie "recovery"): sviezost sa do skore nepocita, takze po
+    // operacii / chorobe / zraneni (ziadny trening = sviezost stale na maxime) neprifarbuje skore.
+    function recovery() {
+        try {
+            return Application.Properties.getValue("recovery") == true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function wForm() {
+        return recovery() ? 0.0 : W_FORM;
+    }
+
     // Vazeny priemer dostupnych zloziek. parts: [[skore alebo null, vaha], ...],
     // prvy prvok musi byt forma. Vrati [celkove skore alebo null, pocet zloziek].
     function combine(parts) {
@@ -176,13 +191,13 @@ module ReadinessCalc {
         var wsum = 0.0;
         var count = 0;
         for (var i = 0; i < parts.size(); i++) {
-            if (parts[i][0] != null) {
+            if (parts[i][0] != null && parts[i][1] > 0) {
                 sum += parts[i][0] * parts[i][1];
                 wsum += parts[i][1];
                 count++;
             }
         }
-        if (count >= 2 || (count == 1 && parts[0][0] != null)) {
+        if (count >= 2 || (count == 1 && parts[0][0] != null && parts[0][1] > 0)) {
             return [sum / wsum, count];
         }
         return [null, count];
@@ -203,6 +218,7 @@ module ReadinessCalc {
     function compute(days, keys, bbPeak) {
         var today = keys[0];
         var yest = keys[1];
+        var wf = wForm();
 
         // Forma
         var fDay = pickDay(days, today, yest, 4);
@@ -252,10 +268,10 @@ module ReadinessCalc {
         var sSc = field(days, sDay, 3);
         var sScore = sleepScoreFrom(sSc, sSecs);
 
-        var c = combine([[fScore, W_FORM], [hScore, W_HRV], [bScore, W_BB],
+        var c = combine([[fScore, wf], [hScore, W_HRV], [bScore, W_BB],
                          [sScore, W_SLEEP], [rScore, W_RHR]]);
         // Ranne skore: rovnake zlozky, iba sviezost bez dnesnych treningov
-        var m = combine([[mf[0], W_FORM], [hScore, W_HRV], [bScore, W_BB],
+        var m = combine([[mf[0], wf], [hScore, W_HRV], [bScore, W_BB],
                          [sScore, W_SLEEP], [rScore, W_RHR]]);
 
         return {
@@ -278,6 +294,7 @@ module ReadinessCalc {
     // vypocet na hodinkach trval prilis dlho (Watchdog Tripped Error).
     function history(days, keys, n, bbPeaks) {
         var total = keys.size();
+        var wf = wForm();
         var hv = new [total];
         var rv = new [total];
         for (var k = 0; k < total; k++) {
@@ -309,7 +326,7 @@ module ReadinessCalc {
             var rScore = windowScore(rv[i], rw, false);
             var sScore = sleepScoreFrom(field(days, d, 3), field(days, d, 2));
             var bScore = (hScore == null) ? bodyBatteryScore(bbPeaks.get(d)) : null;
-            out.add(combine([[mf[0], W_FORM], [hScore, W_HRV], [bScore, W_BB],
+            out.add(combine([[mf[0], wf], [hScore, W_HRV], [bScore, W_BB],
                              [sScore, W_SLEEP], [rScore, W_RHR]])[0]);
         }
         return out;

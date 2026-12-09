@@ -4,6 +4,7 @@
     <string id="AppNameBeta">Readiness BETA</string>
     <string id="AthleteIdTitle">intervals.icu athlete ID (0 = my account)</string>
     <string id="ApiKeyTitle">intervals.icu API key</string>
+    <string id="RecoveryTitle">Recovery mode (ignore freshness in the score)</string>
     <string id="DiagTitle">Show diagnostics page (background updates)</string>
     <string id="DiagPage">DIAGNOSTICS</string>
     <string id="DiagNone">no events yet</string>

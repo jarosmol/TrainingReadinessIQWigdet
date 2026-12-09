@@ -4,6 +4,7 @@
     <string id="AppNameBeta">Pripravenost BETA</string>
     <string id="AthleteIdTitle">intervals.icu ID atleta (0 = moj ucet)</string>
     <string id="ApiKeyTitle">intervals.icu API kluc</string>
+    <string id="RecoveryTitle">Rezim rekonvalescencie (bez sviezosti v skore)</string>
     <string id="DiagTitle">Zobrazit diagnosticku stranku (aktualizacia na pozadi)</string>
     <string id="DiagPage">DIAGNOSTIKA</string>
     <string id="DiagNone">zatial ziadne udalosti</string>
