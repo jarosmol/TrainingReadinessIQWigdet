@@ -603,7 +603,7 @@ class ReadinessView extends WatchUi.View {
                 anyRec = true;
                 // podciarknutie presne siroke ako stlpec, bledsie nez biele (AMOLED 0x8C8C8C, MIP LT_GRAY)
                 dc.setColor((w >= 360) ? 0x8C8C8C : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-                dc.fillRectangle(left + slot * k + slot / 2 - barW / 2, baseY + 2, barW, 3);
+                fillBar(dc, left + slot * k + slot / 2, barW, baseY + 2, baseY + 5);
             }
             var sc = r(hist[idx]);
             var x = left + slot * k + slot / 2;
@@ -612,7 +612,7 @@ class ReadinessView extends WatchUi.View {
                 var bh = maxH * sc / 100.0;
                 if (bh < 2) { bh = 2; }
                 dc.setColor(scoreColor(sc), Graphics.COLOR_TRANSPARENT);
-                dc.fillRectangle(x - barW / 2, baseY - bh, barW, bh);
+                fillBar(dc, x, barW, baseY - bh, baseY);
                 dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
                 dc.drawText(x, baseY - bh - fh * 0.55, Graphics.FONT_XTINY, sc.format("%d"), vcC);
             } else {
@@ -633,6 +633,19 @@ class ReadinessView extends WatchUi.View {
 
     // Historia 30 dni: tenke stlpce (najnovsi vpravo), datumy kazdy 7. den,
     // pod tym priemer / minimum / maximum rannych skore.
+    // Stlpec grafu s celociselnymi suradnicami. Desatinne x, y a vyska sa pri kresleni orezavaju
+    // kazde zvlast, takze spodok niektorych stlpcov koncil o pixel nad zakladnou ciarou (medzera).
+    // Spodok sa orezava rovnako ako ciara (baseY), vsetky stlpce maju rovnaku sirku.
+    function fillBar(dc, x, barW, top, bottom) {
+        var bw = (barW + 0.5).toNumber();
+        if (bw < 1) { bw = 1; }
+        var xl = (x - bw / 2.0 + 0.5).toNumber();
+        var yt = top.toNumber();
+        var yb = bottom.toNumber();
+        if (yb <= yt) { return; }
+        dc.fillRectangle(xl, yt, bw, yb - yt);
+    }
+
     // Cas "HH:MM" z Moment-u v miestnom case.
     function clock(m) {
         var i = Gregorian.info(m, Time.FORMAT_SHORT);
@@ -730,13 +743,13 @@ class ReadinessView extends WatchUi.View {
             var x = left + slot * k + slot / 2;
             if (recDays != null && i < recDays.size() && recDays[i] == true) {
                 dc.setColor((w >= 360) ? 0x8C8C8C : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-                dc.fillRectangle(x - barW / 2, baseY + 2, barW, 2);
+                fillBar(dc, x, barW, baseY + 2, baseY + 4);
             }
             if (sc != null) {
                 var bh = maxH * sc / 100.0;
                 if (bh < 2) { bh = 2; }
                 dc.setColor(scoreColor(sc), Graphics.COLOR_TRANSPARENT);
-                dc.fillRectangle(x - barW / 2, baseY - bh, barW, bh);
+                fillBar(dc, x, barW, baseY - bh, baseY);
                 sum += sc;
                 cnt++;
                 if (mn == null || sc < mn) { mn = sc; }
