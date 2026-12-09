@@ -236,6 +236,6 @@ source/DataFetcher.mc           stahovanie 63 dni dat z intervals.icu po 7-dnovy
 source/ReadinessCalc.mc         vypocet skore (vahy a pasma sa daju upravit hore v subore)
 ```
 
-- **Rezim rekonvalescencie (1.0.13):** dve nastavenia v Garmin Connect (datum od, volitelne do, RRRR-MM-DD), ktore vynechaju sviezost zo skore za tie dni, aj v historii 7/30 dni. Nadpis sa zmeni na OBNOVA. Pouzi ho po
+- **Rezim rekonvalescencie (1.0.13):** dve nastavenia v Garmin Connect (datum od, volitelne do, RRRR-MM-DD), ktore vynechaju sviezost zo skore za tie dni, aj v historii 7/30 dni. Nadpis sa zmeni na ZOTAVOVANIE a dni v tomto rezime su v grafoch podciarknute. Pouzi ho po
   operacii, chorobe alebo zraneni: bez treningu sviezost stale stupa na maximum a skore by inak zvysovala. Skore sa
   potom sklada len z HRV, pokojoveho tepu a spanku. Po navrate k treningu ho vypni.

@@ -33,6 +33,7 @@ class ReadinessView extends WatchUi.View {
         _t = {
             "Title" => WatchUi.loadResource(Rez.Strings.Title),
             "TitleRec" => WatchUi.loadResource(Rez.Strings.TitleRec),
+            "RecLegend" => WatchUi.loadResource(Rez.Strings.RecLegend),
             "AppVersion" => WatchUi.loadResource(Rez.Strings.AppVersion),
             "LblPrime" => WatchUi.loadResource(Rez.Strings.LblPrime),
             "LblHigh" => WatchUi.loadResource(Rez.Strings.LblHigh),
@@ -593,9 +594,16 @@ class ReadinessView extends WatchUi.View {
         var maxH = h * 0.32;
         var left = cx - areaW / 2;
         var fh = dc.getFontHeight(Graphics.FONT_XTINY);
+        var recDays = part("recDays");
+        var anyRec = false;
 
         for (var k = 0; k < n; k++) {
             var idx = n - 1 - k;              // vlavo najstarsi den
+            if (recDays != null && idx < recDays.size() && recDays[idx] == true) {
+                anyRec = true;
+                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.fillRectangle(left + slot * k + slot * 0.1, baseY + 2, slot * 0.8, 3);
+            }
             var sc = r(hist[idx]);
             var x = left + slot * k + slot / 2;
 
@@ -619,7 +627,7 @@ class ReadinessView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawLine(left, baseY, left + areaW, baseY);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, baseY + fh * 1.75, _small, tx("DayOfMonth"), vcC);
+        dc.drawText(cx, baseY + fh * 1.75, _small, tx(anyRec ? "RecLegend" : "DayOfMonth"), vcC);
     }
 
     // Historia 30 dni: tenke stlpce (najnovsi vpravo), datumy kazdy 7. den,
@@ -709,6 +717,7 @@ class ReadinessView extends WatchUi.View {
         var baseY = cy + h * 0.12;
         var maxH = h * 0.32;
         var left = cx - areaW / 2;
+        var recDays = part("recDays");
 
         var sum = 0.0;
         var cnt = 0;
@@ -718,6 +727,10 @@ class ReadinessView extends WatchUi.View {
             var i = n - 1 - k;                // vlavo najstarsi den
             var sc = r(hist[i]);
             var x = left + slot * k + slot / 2;
+            if (recDays != null && i < recDays.size() && recDays[i] == true) {
+                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.fillRectangle(x - slot / 2, baseY + 2, slot, 2);
+            }
             if (sc != null) {
                 var bh = maxH * sc / 100.0;
                 if (bh < 2) { bh = 2; }

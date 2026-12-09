@@ -7,6 +7,7 @@
     <string id="RecoveryFromTitle">Recovery mode from date (YYYY-MM-DD, empty = off)</string>
     <string id="RecoveryToTitle">Recovery mode until (YYYY-MM-DD, empty = ongoing)</string>
     <string id="TitleRec" scope="glance">RECOVERY</string>
+    <string id="RecLegend">underline = recovery</string>
     <string id="DiagTitle">Show diagnostics page (background updates)</string>
     <string id="DiagPage">DIAGNOSTICS</string>
     <string id="DiagNone">no events yet</string>

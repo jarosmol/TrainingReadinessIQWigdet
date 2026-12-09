@@ -4,9 +4,10 @@
     <string id="AppNameBeta">Pripravenost BETA</string>
     <string id="AthleteIdTitle">intervals.icu ID atleta (0 = moj ucet)</string>
     <string id="ApiKeyTitle">intervals.icu API kluc</string>
-    <string id="RecoveryFromTitle">Rezim rekonvalescencie od (RRRR-MM-DD, prazdne = vypnuty)</string>
-    <string id="RecoveryToTitle">Rezim rekonvalescencie do (RRRR-MM-DD, prazdne = trva)</string>
-    <string id="TitleRec" scope="glance">OBNOVA</string>
+    <string id="RecoveryFromTitle">Rezim zotavovania od (RRRR-MM-DD, prazdne = vypnuty)</string>
+    <string id="RecoveryToTitle">Rezim zotavovania do (RRRR-MM-DD, prazdne = trva)</string>
+    <string id="TitleRec" scope="glance">ZOTAVOVANIE</string>
+    <string id="RecLegend">podciarknute = zotavovanie</string>
     <string id="DiagTitle">Zobrazit diagnosticku stranku (aktualizacia na pozadi)</string>
     <string id="DiagPage">DIAGNOSTIKA</string>
     <string id="DiagNone">zatial ziadne udalosti</string>

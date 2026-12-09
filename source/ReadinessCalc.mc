@@ -231,6 +231,12 @@ module ReadinessCalc {
         var yest = keys[1];
         var rec = inRecovery(today, recoveryRange());
         var wf = rec ? 0.0 : W_FORM;
+        // dni v rezime rekonvalescencie (index 0 = dnes) - na podciarknutie v grafoch historie
+        var rng0 = recoveryRange();
+        var recDays = [];
+        for (var q = 0; q < 30 && q < keys.size(); q++) {
+            recDays.add(inRecovery(keys[q], rng0));
+        }
 
         // Forma
         var fDay = pickDay(days, today, yest, 4);
@@ -289,6 +295,7 @@ module ReadinessCalc {
         return {
             "score" => c[0],
             "rec" => rec,
+            "recDays" => recDays,
             "n" => c[1],
             "morning" => [m[0], mf[1], mf[0]],   // ranne skore, ranna sviezost %, jej skore
             "form" => [fScore, fPct],
