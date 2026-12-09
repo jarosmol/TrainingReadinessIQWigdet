@@ -142,6 +142,11 @@ powershell -ExecutionPolicy Bypass -File scripts\export.ps1 -Only public # publi
 Add `-Version 1.0.4` to set the version number shown in the app (`resources/strings/version.xml`, commit it afterwards).
 It must match the version you enter when uploading to the store.
 
+**Release checklist:** `git pull` (so you do not export old code) → test in the simulator →
+`powershell -ExecutionPolicy Bypass -File scripts\export.ps1 -Only public -Version 1.1.0` →
+`git add resources/strings/version.xml`, `git commit -m "Version 1.1.0"`, `git push` →
+upload `export/Readiness.iq` to the public app (Upload new version) with the same version number and the "What's new" text (EN and SK).
+
 The script refuses to export if `resources/properties/properties.xml` contains a real API key
 (property defaults become the default settings of the store app). All devices listed in `manifest.xml`
 must be downloaded in the SDK Manager. Upload at https://apps-developer.garmin.com.
